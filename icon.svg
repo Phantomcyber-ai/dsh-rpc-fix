@@ -1,0 +1,17 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- dsh-rpc-fix: two endpoints bridged by a patch, 36x36 transparent canvas (DSH plugin artwork spec) -->
+  <rect x="6.5" y="12.5" width="7.5" height="11" rx="2" fill="#86B8F5"/>
+  <rect x="22" y="12.5" width="7.5" height="11" rx="2" fill="url(#rpc-right)"/>
+  <rect x="15" y="15" width="6" height="6" rx="1.6" fill="url(#rpc-patch)"/>
+  <path d="M18 16.6V19.4M16.6 18H19.4" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="rpc-right" x1="22" y1="12.5" x2="29.5" y2="23.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7AC2FF"/>
+      <stop offset="1" stop-color="#5269E1"/>
+    </linearGradient>
+    <linearGradient id="rpc-patch" x1="15" y1="15" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#51CFDB"/>
+      <stop offset="1" stop-color="#4A65E8"/>
+    </linearGradient>
+  </defs>
+</svg>

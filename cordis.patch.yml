@@ -1,0 +1,24 @@
+# dsh-rpc-fix — 一行，无配置。
+#
+# 补丁逻辑在 lib/index.js（运行期包 HostConnectionService.prototype.register），
+# 必须早于其它第三方插件加载，所以本 bundle 要排在 `dsh.profile.bundles` 靠前位置。
+#
+# ⛔ 2026-09-29 事故（勿重犯）：曾在本文件加过
+#     - id: connection
+#       inject: [credentials, webServer]
+#   想让 connection 行直接看见 webServer（以为能"根治、零时序依赖"）。
+#   结果**应用起不来**：host 启动报 "1 required plugin did not activate"，
+#     connection (required) @deepseek-ai/dsh-client-connection
+#     Error: cannot get property "webRuntime" without inject
+#         at cordis-plugin-loader/lib/index.js:233 (interpolate)
+#         → Loader.ctx.on.global (:608)
+#   并连带 5 个插件干等（session-log-download / open-in-app / file-upload /
+#   session-controller / ui-deliverables）。点 Restart 也无效，只能回滚本行。
+#   教训：**loader 层按 id 的 patch 不是"只追加 inject"** —— 它会走该行的插值
+#   (`interpolate`) 路径，在同一 ctx 上求值既有表达式；改 inject 会改变该行的
+#   解析上下文（此处 `webRuntime` 解析不到即抛）。
+#   ⇒ 保险层**不碰别人的行**；要根治只能由内核/行所属包自己声明。
+#   崩溃取证：`%APPDATA%\@deepseek-ai\dsh-desktop\logs\crash-<ts>-host.log`
+- insert:
+    - id: dsh-rpc-fix
+      name: dsh-rpc-fix

@@ -1,0 +1,6 @@
+node_modules/
+.pnpm-store/
+*.log
+debug.log
+%TEMP%
+tests/last-formal.json

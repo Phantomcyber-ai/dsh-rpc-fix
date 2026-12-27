@@ -1,0 +1,48 @@
+{
+  "name": "dsh-rpc-fix",
+  "icon": "./icon.svg",
+  "version": "0.3.1",
+  "description": "Runtime patch for DeepSeek Harness RPC channel registration: wraps HostConnectionService#register so routes queue until webServer is visible and attach with the caller's effect ownership and disposer, covering the dsh 0.1.5-rc.x regression and the 0.3.x owner.get('webServer') lookup. Keeps the legacy connection.rpc.handle tier alive as the dsh-compat fallback guarantor.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    "./icon": "./icon.svg",
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json"
+  },
+  "files": [
+    "icon.svg",
+    "lib/index.js",
+    "lib/compat.cjs",
+    "cordis.patch.yml",
+    "locale/en.json",
+    "locale/zh.json",
+    "docs/formal-verification.md"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "rpc",
+    "hotfix"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/formal-exhaustive.mjs",
+    "test:formal": "node tools/verify-formal.mjs",
+    "test:formal:negative": "node tools/verify-formal.mjs --negative"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "cordis.patch.yml"
+    },
+    "engines": {
+      "dsh": ">=0.1.5-rc.1"
+    }
+  }
+}

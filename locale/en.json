@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "RPC fix",
+    "description": "Runtime patch for HostConnectionService RPC channel registration: queues registration until webServer is visible, preserves the caller's effect ownership and disposer, and covers both the dsh 0.1.5-rc.x regression and the 0.3.x webServer lookup. Keeps the legacy connection.rpc.handle tier alive as the dsh-compat fallback guarantor."
+  }
+}

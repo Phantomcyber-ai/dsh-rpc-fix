@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "RPC 修复补丁",
+    "description": "HostConnectionService RPC 通道注册的运行时补丁：webServer 未就绪时排队、就绪后自动落地，保留调用方 effect 归属与 disposer，兼容 dsh 0.1.5-rc.x 回归与 0.3.x 的 webServer 读取写法；并作为 dsh-compat 兼容层的「老接口档」保活者。"
+  }
+}
