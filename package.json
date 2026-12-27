@@ -28,7 +28,7 @@
     "rpc",
     "hotfix"
   ],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "test": "node tests/formal-exhaustive.mjs",
     "test:formal": "node tools/verify-formal.mjs",

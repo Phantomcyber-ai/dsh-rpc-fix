@@ -122,3 +122,7 @@ pwsh -File ../dsh-compat/tools/run-node.ps1 tests/race.test.mjs
 | 0.2.1 | 2026-09-26 | 插件页简介按行呈现：新增 `locale/en+zh.json`（`meta.title`/`meta.description`）经 exports 供内核 `readPluginMeta` 读取；description 精简回一段话（变更史归本 README 与 git）；补建本 README。 |
 | 0.2.0 | 2026-09-22 | 接入 dsh-compat —— 成为兼容层的「老接口档」保证者（打补丁 + 写 globalThis 标记 + 记统一报告），补丁逻辑本身未改。 |
 | 0.1.x | 2026-09 | 初版 queue + poll 修复，逐版见 git 历史。 |
+
+## 许可
+
+本项目采用 **MITNC-1.1（MIT + No Capture License）**，详见 `LICENSE`；属 source-available 自定义许可（非 OSI 认证开源许可），GitHub 显示为 Other，`package.json` 按 npm 规范标 `SEE LICENSE IN LICENSE`。
